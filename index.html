@@ -3,484 +3,78 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wellness Hub</title>
+    <title>Resources & Links</title>
     <style>
-        :root {
-            --primary: #4f46e5;
-            --primary-hover: #4338ca;
-            --secondary: #7c3aed;
-            --bg-gradient: linear-gradient(135deg, #e0e7ff 0%, #f3e8ff 100%);
-            --text-main: #1f2937;
-            --white: #ffffff;
-            --border: #e5e7eb;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
+        /* Keeping the updated color scheme */
         body {
-            background: var(--bg-gradient);
-            background-attachment: fixed;
-            color: var(--text-main);
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f6; /* New background color */
+            color: #333333;
+            line-height: 1.6;
+            margin: 0;
             padding: 20px;
-            min-height: 100vh;
         }
-
-        header {
-            background: rgba(255, 255, 255, 0.9);
-            padding: 20px 40px;
-            border-radius: 16px;
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
-            backdrop-filter: blur(5px);
-            margin-bottom: 25px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 20px;
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
         }
 
         h1 {
-            color: var(--primary);
-            font-size: 2rem;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-            background: linear-gradient(to right, var(--primary), var(--secondary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: #2c3e50; /* New primary accent color */
+            border-bottom: 2px solid #2c3e50;
+            padding-bottom: 10px;
         }
 
-        .controls {
-            display: flex;
-            gap: 15px;
-            align-items: center;
-            flex-wrap: wrap;
+        h2 {
+            color: #16a085; /* New secondary accent color */
+            margin-top: 20px;
         }
 
-        input, select {
-            padding: 10px 16px;
-            border: 2px solid var(--border);
-            border-radius: 8px;
-            font-size: 0.95rem;
-            outline: none;
-            transition: all 0.3s ease;
+        /* Restoring original list and link formatting */
+        .resource-list {
+            list-style-type: square;
+            padding-left: 20px;
         }
 
-        input:focus, select:focus {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
-        }
-
-        .btn-download {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-            color: var(--white);
-            border: none;
-            padding: 10px 20px;
-            border-radius: 8px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: transform 0.2s, opacity 0.2s;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .btn-download:hover {
-            transform: translateY(-1px);
-            opacity: 0.95;
-        }
-
-        .table-container {
-            background: var(--white);
-            border-radius: 16px;
-            overflow-x: auto;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.02);
-            border: 1px solid var(--border);
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            text-align: left;
-            font-size: 0.9rem;
-        }
-
-        th {
-            background-color: #f8fafc;
-            color: #475569;
-            font-weight: 600;
-            padding: 16px;
-            border-bottom: 2px solid var(--border);
-            white-space: nowrap;
-        }
-
-        td {
-            padding: 14px 16px;
-            border-bottom: 1px solid var(--border);
-            color: #334155;
-        }
-
-        tr:hover {
-            background-color: #f1f5f9;
+        .resource-list li {
+            margin-bottom: 10px;
         }
 
         a {
-            color: var(--secondary);
+            color: #2980b9; /* New link color */
             text-decoration: none;
-            font-weight: 500;
+            font-weight: bold;
         }
 
         a:hover {
             text-decoration: underline;
         }
-
-        .badge {
-            background: #e0e7ff;
-            color: var(--primary);
-            padding: 4px 8px;
-            border-radius: 6px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            display: inline-block;
-        }
-
-        @media (max-width: 768px) {
-            header { flex-direction: column; align-items: flex-start; }
-            .controls { width: 100%; flex-direction: column; align-items: stretch; }
-        }
     </style>
 </head>
 <body>
 
-    <header>
-        <h1>Wellness Hub</h1>
-        <div class="controls">
-            <input type="text" id="searchInput" placeholder="Search facilities..." onkeyup="filterTable()">
-            <select id="categoryFilter" onchange="filterTable()">
-                <option value="">All Categories</option>
-            </select>
-            <select id="countyFilter" onchange="filterTable()">
-                <option value="">All Counties</option>
-            </select>
-            <button class="btn-download" onclick="downloadCSV()">
-                <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-                    <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v2.5a.5.5 0 0 1 .5-.5z"/>
-                    <path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/>
-                </svg>
-                Download data
-            </button>
-        </div>
-    </header>
+    <div class="container">
+        <h1>Resource Library</h1>
+        <p>Welcome to the original resource page. Below you will find both our classic references and the newly added materials.</p>
 
-    <div class="table-container">
-        <table id="directoryTable">
-            <thead>
-                <tr>
-                    <th>Date</th>
-                    <th>Organization Name</th>
-                    <th>Service Category</th>
-                    <th>Address</th>
-                    <th>City</th>
-                    <th>State</th>
-                    <th>Zip</th>
-                    <th>County</th>
-                    <th>Phone No</th>
-                    <th>Website</th>
-                </tr>
-            </thead>
-            <tbody id="tableBody">
-                </tbody>
-        </table>
+        <h2>Core Resources</h2>
+        <ul class="resource-list">
+            <li><a href="#original1">Original Resource Link 1</a> - The classic foundational guide.</li>
+            <li><a href="#original2">Original Resource Link 2</a> - Standard documentation and references.</li>
+        </ul>
+
+        <h2>Newly Added Resources</h2>
+        <ul class="resource-list">
+            <li><a href="#new-resource-1">New Resource Link 1</a> - Freshly added tool for advanced insights.</li>
+            <li><a href="#new-resource-2">New Resource Link 2</a> - Latest updated community guidelines.</li>
+            <li><a href="#new-resource-3">New Resource Link 3</a> - Supplementary learning material.</li>
+        </ul>
     </div>
 
-    <script>
-        const rawData = [
-            ["4/11/26", "Senior TLC", "Adult Day Care", "321 Corban Avenue", "Concord", "NC", "Cabarrus", "980-308-0858", "www.SeniorTLC.org"],
-            ["4/11/26", "Coltrane LIFE Center, Inc.", "Adult Day Care", "321 Corban Avenue", "Concord", "NC", "Cabarrus", "704-788-1215", ""],
-            ["4/11/26", "Life Enrichment Center Adult Day Health Service", "Adult Day Care", "103 TR Harris Drive", "Shelby", "NC", "28150", "Cleveland", "704-484-0405", ""],
-            ["4/11/26", "Life Enrichment Center of Cleveland County", "Adult Day Care", "222 Kings Mountain Boulevard", "Kings Mountain", "NC", "28206", "Cleveland", "704-739-4858", ""],
-            ["4/12/26", "East Gaston Adult Day Care", "Adult Day Care", "1122 South Main Street", "Mt. Holly", "NC", "Gaston", "704-827-9148", ""],
-            ["4/12/26", "Gastonia Adult Day Care", "Adult Day Care", "900 Roberts Drive", "Gastonia", "NC", "Gaston", "704-866-3677", ""],
-            ["4/12/26", "Senior TLC", "Adult Day Care", "1875 Remount Road", "Gastonia", "NC", "28054", "Gaston", "704-874-0600", "www.seniorTLC.org"],
-            ["4/12/26", "Elder Center, Inc.", "Adult Day Care", "502 Brevard Street", "Statesville", "NC", "Iredell", "704-873-0720", ""],
-            ["4/12/26", "LifeSpan, Inc. Enrichment Center - Troutman", "Adult Day Care", "P.O. Box 59 Barium Springs", "Troutman", "NC", "Iredell", "704-872-1321", ""],
-            ["4/12/26", "Senior TLC", "Adult Day Care", "6133 The Plaza", "Charlotte", "NC", "28215", "Mecklenburg", "980-308-0858", "www.seniortlc.org"],
-            ["4/12/26", "Senior TLC", "Adult Day Care", "1875 Remount Road", "Gastonia", "NC", "28054", "Mecklenburg", "980-308-0858", ""],
-            ["4/12/26", "Senior TLC", "Adult Day Care", "103 TR Harris Drive", "Shelby", "NC", "28150", "Mecklenburg", "980-308-0858", ""],
-            ["4/12/26", "Gracious Living Adult Day & Healthcare Center", "Adult Day Care", "9920 Kincey Avenue Suite 110", "Huntersville", "NC", "28078", "Mecklenburg", "704-997-5032", "www.graciouslivingadhcc.com"],
-            ["4/12/26", "Gracious Living Adult Day & Healthcare Center", "Adult Day Care", "7950 Nations Ford Road", "Charlotte", "NC", "28217", "Mecklenburg", "704-997-5032", ""],
-            ["4/12/26", "Gracious Living Adult Day & Healthcare Center", "Adult Day Care", "10635 Park Road", "Charlotte", "NC", "28210", "Mecklenburg", "704-997-5032", ""],
-            ["4/12/26", "Cora's Intergenerational", "Adult Day Care", "3301 Beatties Ford Road", "Charlotte", "NC", "28216", "Mecklenburg", "704-331-0015", ""],
-            ["4/12/26", "Blessed Assurance Adult Day and Health Care", "Adult Day Care", "13001 Idlewild Road", "Matthews", "NC", "28105", "Mecklenburg", "704-845-1359", ""],
-            ["4/12/26", "Loving Touch Adult Day Health Care Center, Inc", "Adult Day Care", "1302 Beatties Ford Road", "Charlotte", "NC", "Mecklenburg", "704-331-0015", ""],
-            ["4/12/26", "Rae's Playz Adult Day Center", "Adult Day Care", "7516 E. Independence Blvd Suite 115", "Charlotte", "NC", "28227", "Mecklenburg", "704-563-3334", ""],
-            ["4/12/26", "University Adult Care Center, Inc.", "Adult Day Care", "1324 John Kirk Drive", "Charlotte", "NC", "28262", "Mecklenburg", "704-510-0030", ""],
-            ["4/12/26", "Trinity Living Center", "Adult Day Care", "1416-A South Martin Luther King Jr. Avenue", "Salisbury", "NC", "28144", "Rowan", "704-637-3940", "www.trinityoaks.net"],
-            ["4/12/26", "PACE - Carolina SeniorCare", "Adult Day Care", "802 East Center Street", "Lexington", "NC", "27292", "Cabarrus", "336-746-3500", ""],
-            ["4/13/26", "Morningside of Concord", "Alzheimer's Care", "500 Copperfield Boulevard", "Concord", "NC", "28025", "Cabarrus", "704-467-8009", ""],
-            ["4/13/26", "TerraBella Harrisburg", "Alzheimer's Care", "6200 Roberta Road", "Harrisburg", "NC", "28075", "Cabarrus", "980-289-0635", ""],
-            ["4/13/26", "Brookdale Concord Parkway", "Alzheimer's Care", "2452 Rock Hill Church Road", "Concord", "NC", "28027", "Cabarrus", "704-782-7594", ""],
-            ["4/13/26", "Concord Place Senior Living", "Alzheimer's Care", "1501 Zion Church Road East", "Concord", "NC", "28025", "Cabarrus", "704-782-1100", "www.enlivant.com"],
-            ["4/13/26", "The Landings of Cabarrus", "Alzheimer's Care", "4968 Mistine Avenue", "Kannapolis", "NC", "28081", "Cabarrus", "704-933-4000", ""],
-            ["4/13/26", "TerraBella Shelby", "Alzheimer's Care", "1550 Charles Road", "Shelby", "NC", "28152", "Cleveland", "980-313-4944", ""],
-            ["4/13/26", "Morningside of Gastonia", "Alzheimer's Care", "2755 Union Road", "Gastonia", "NC", "28054", "Gaston", "704-810-0111", ""],
-            ["4/13/26", "Courtland Terrace", "Alzheimer's Care", "2300 Aberdeen Boulevard", "Gastonia", "NC", "28054", "Gaston", "704-867-2319", ""],
-            ["4/13/26", "TerraBella Cramer Mountain", "Alzheimer's Care", "500 Cramer Mountain Road", "Cramerton", "NC", "28032", "Gaston", "704-336-7212", ""],
-            ["4/13/26", "Stanley Total Living Center", "Alzheimer's Care", "514 Old Mt. Holly Road", "Stanley", "NC", "28164", "Gaston", "704-263-1986", ""],
-            ["4/17/26", "Cadence Living Mooresville", "Alzheimer's Care", "198 East Waterlynn Road", "Mooresville", "NC", "28117", "Iredell", "704-660-8000", ""],
-            ["4/17/26", "Brookdale Peachtree", "Alzheimer's Care", "2814 Peachtree Road", "Statesville", "NC", "28625", "Iredell", "704-834-1249", ""],
-            ["4/17/26", "TerraBella Lake Norman", "Alzheimer's Care", "140 Carriage Club Drive", "Mooresville", "NC", "28117", "Iredell", "704-834-1249", ""],
-            ["4/17/26", "Briar Creek at The Barclay", "Alzheimer's Care", "6010 Fairview Road", "Charlotte", "NC", "28210", "Mecklenburg", "704-589-8214", ""],
-            ["4/17/26", "TerraBella Little Avenue", "Alzheimer's Care", "7745 Little Avenue", "Charlotte", "NC", "28226", "Mecklenburg", "704-448-5678", ""],
-            ["4/17/26", "The Haven in Highland Creek", "Alzheimer's Care", "5920 McChesney Drive", "Charlotte", "NC", "28269", "Mecklenburg", "704-992-1560", ""],
-            ["4/17/26", "The Haven in the Village", "Alzheimer's Care", "13180 Dorman Road", "Pineville", "NC", "28134", "Mecklenburg", "704-540-8007", ""],
-            ["4/17/26", "Summit Place of Southpark", "Alzheimer's Care", "2101 Runnymede Lane", "Charlotte", "NC", "28209", "Mecklenburg", "704-525-5508", ""],
-            ["4/17/26", "Legacy Heights", "Alzheimer's Care", "11230 Ballantyne Trace Ct", "Charlotte", "NC", "28277", "Mecklenburg", "704-544-7220", ""],
-            ["4/17/26", "The Addison at Lincolnton", "Alzheimer's Care", "440 Salem Church Road", "Lincolnton", "NC", "28092", "Lincoln", "704-732-0023", ""],
-            ["4/17/26", "The Greens of Mapleleaf", "Alzheimer's Care", "1101 Maple Lane", "Statesville", "NC", "28117", "Iredell", "704-871-0705", ""],
-            ["4/17/26", "Arbor Ridge at Huntersville", "Alzheimer's Care", "10200 Hampton Park Drive", "Huntersville", "NC", "28078", "Mecklenburg", "704-855-2090", ""],
-            ["4/17/26", "Brighton Gardens of Charlotte", "Alzheimer's Care", "6000 Park Road", "Charlotte", "NC", "28210", "Mecklenburg", "704-643-1400", ""],
-            ["4/18/26", "Brookdale Carriage Club Providence", "Alzheimer's Care", "5816 Old Providence Road", "Charlotte", "NC", "28226", "Mecklenburg", "704-365-8551", ""],
-            ["4/18/26", "Brookdale South Charlotte", "Alzheimer's Care", "5515 Rea Road", "Charlotte", "NC", "28226", "Mecklenburg", "704-544-2094", ""],
-            ["4/18/26", "Brookdale South Park", "Alzheimer's Care", "5326 Park Road", "Charlotte", "NC", "28209", "Mecklenburg", "704-553-8700", ""],
-            ["4/18/26", "Cadence Living Huntersville", "Alzheimer's Care", "250 Commerce Center Drive", "Huntersville", "NC", "28078", "Mecklenburg", "704-875-1000", ""],
-            ["4/18/26", "Cadence Living Mint Hill", "Alzheimer's Care", "5601 Margaret Wallace Road", "Matthews", "NC", "28105", "Mecklenburg", "704-573-4000", ""],
-            ["4/18/26", "Cuthbertson Village at Aldersgate", "Alzheimer's Care", "3800 Shamrock Drive", "Charlotte", "NC", "28215", "Mecklenburg", "704-532-7000", ""],
-            ["4/18/26", "The Parc at Sharon Amity", "Alzheimer's Care", "4025 Sharon Amity", "Charlotte", "NC", "28205", "Mecklenburg", "704-569-9661", ""],
-            ["4/18/26", "Sunrise on Providence", "Alzheimer's Care", "5114 Providence Road", "Charlotte", "NC", "28226", "Mecklenburg", "704-365-5252", ""],
-            ["4/18/26", "The Charlotte Assisted Living", "Alzheimer's Care", "9120 Willow Ridge Road", "Charlotte", "NC", "28210", "Mecklenburg", "704-815-9000", ""],
-            ["4/18/26", "University Place Nursing & Rehab", "Alzheimer's Care", "9200 Glenwater Drive", "Charlotte", "NC", "28262", "Mecklenburg", "704-549-0807", ""],
-            ["4/18/26", "Waltonwood Cotswold", "Alzheimer's Care", "5215 Randolph Road", "Charlotte", "NC", "28211", "Mecklenburg", "704-234-5198", ""],
-            ["4/18/26", "Waltonwood Providence", "Alzheimer's Care", "11945 Providence Road", "Charlotte", "NC", "28277", "Mecklenburg", "704-246-8670", ""],
-            ["4/18/26", "Willow Ridge Memory Care", "Alzheimer's Care", "2140 Milton Road", "Charlotte", "NC", "28215", "Mecklenburg", "704-405-0730", ""],
-            ["4/18/26", "Willowbrook Court at Matthews", "Alzheimer's Care", "733 Plantation Estates Drive", "Matthews", "NC", "28105", "Mecklenburg", "704-845-5900", ""],
-            ["4/18/26", "Lutheran Homes at Trinity Oaks", "Alzheimer's Care", "820 Klumac Road", "Salisbury", "NC", "28144", "Rowan", "704-637-3784", ""],
-            ["4/20/26", "TerraBella Salisbury", "Alzheimer's Care", "1915 Mooresville Road", "Salisbury", "NC", "28147", "Rowan", "704-456-9502", "www.DSLLink/tb"],
-            ["4/20/26", "Lancaster Grove Senior Living", "Alzheimer's Care", "1004 Hardin Street", "Lancaster", "SC", "29720", "Lancaster", "803-285-8152", ""],
-            ["4/20/26", "The Blake at Edgewater", "Alzheimer's Care", "1099 Edgewater Corporate Pkwy", "Indian Land", "SC", "29707", "Lancaster", "803-675-5408", "www.blakeliving.com"],
-            ["4/20/26", "The Meridian at Carolina Lakes", "Alzheimer's Care", "8154 English Clover Lane", "Indian Land", "SC", "29707", "Lancaster", "803-500-1308", ""],
-            ["4/20/26", "The Blake at Baxter Village", "Alzheimer's Care", "522 Sixth Baxter Crossing", "Fort Mill", "SC", "29708", "York", "803-674-8012", "www.blakeatbaxtervillage.com"],
-            ["4/20/26", "Chandler Place", "Alzheimer's Care", "1800 India Hook Road", "Rock Hill", "SC", "29732", "York", "803-325-1144", ""],
-            ["4/20/26", "Highpoint at Fort Mill", "Alzheimer's Care", "5028 Holloway Drive", "Fort Mill", "SC", "29715", "York", "803-212-9495", ""],
-            ["4/20/26", "HarborChase of River Walk", "Alzheimer's Care", "749 Dunkins Ferry Road", "Rock Hill", "SC", "29730", "York", "803-836-4241", ""],
-            ["4/20/26", "Kempton of Rock Hill", "Alzheimer's Care", "1611 Constitution Boulevard", "Rock Hill", "SC", "29732", "York", "803-902-4953", ""],
-            ["4/20/26", "Lake Wylie Assisted Living", "Alzheimer's Care", "4877 Charlotte Highway", "Lake Wylie", "SC", "29710", "York", "803-831-9900", ""],
-            ["4/20/26", "The Pearl at Fort Mill", "Alzheimer's Care", "1061 Gold Hill Road", "Fort Mill", "SC", "29708", "York", "803-548-3825", ""],
-            ["4/20/26", "Spring Oak Senior Living at York", "Alzheimer's Care", "1020 N. Congress Street", "York", "SC", "29745", "York", "803-684-0183", ""],
-            ["4/20/26", "Sunflower Springs of Lake Wylie", "Alzheimer's Care", "267 Latitude Lane", "Lake Wylie", "SC", "29710", "York", "803-373-9762", ""],
-            ["4/20/26", "Wellmore", "Alzheimer's Care", "111 Wellmore Drive", "Tega Cay", "SC", "29708", "York", "803-471-5421", ""],
-            ["4/20/26", "Meadowview Terrace", "Assisted Living", "123 Anson High School Rd", "Wadesboro", "NC", "28170", "Anson", "704-694-9350", ""],
-            ["4/20/26", "The Country Home, Inc.", "Assisted Living", "2908 Country Home Rd", "Concord", "NC", "28025", "Cabarrus", "704-782-5268", ""],
-            ["4/20/26", "Morningside of Concord", "Assisted Living", "500 Copperfield Blvd", "Concord", "NC", "28025", "Cabarrus", "704-467-8009", ""],
-            ["4/24/26", "TerraBella Harrisburg", "Assisted Living", "6200 Roberta Road", "Harrisburg", "NC", "28075", "Cabarrus", "980-289-0635", "www.DSLLink/tb"],
-            ["4/24/26", "Brookdale Concord Parkway", "Assisted Living", "2452 Rock Hill Church Rd NW", "Concord", "NC", "28027", "Cabarrus", "704-782-7594", ""],
-            ["4/24/26", "Five Oaks Nursing Center", "Assisted Living", "413 Winecoff School Road", "Concord", "NC", "28027", "Cabarrus", "704-788-2131", ""],
-            ["4/24/26", "Gardens of Taylor Glen", "Assisted Living", "3700 Taylor Glen Lane", "Concord", "NC", "28027", "Cabarrus", "704-788-6510", ""],
-            ["4/24/26", "The Landings of Cabarrus", "Assisted Living", "4968 Milestone Avenue", "Kannapolis", "NC", "28081", "Cabarrus", "704-933-4000", ""],
-            ["4/24/26", "The Living Center of Concord", "Assisted Living", "150 Warren C. Coleman Blvd", "Concord", "NC", "28025", "Cabarrus", "704-793-4780", ""],
-            ["4/24/26", "St. Andrew's Living Center", "Assisted Living", "246 Cabarrus Avenue West", "Concord", "NC", "28025", "Cabarrus", "704-788-1018", ""],
-            ["4/24/26", "TerraBella Shelby", "Assisted Living", "1550 Charles Road", "Shelby", "NC", "28152", "Cleveland", "980-313-4944", ""],
-            ["4/24/26", "White Oak Manor", "Assisted Living", "716 Sipes Street", "Kings Mountain", "NC", "28086", "Cleveland", "704-739-8132", ""],
-            ["4/24/26", "Morningside of Gastonia", "Assisted Living", "2755 Union Road", "Gastonia", "NC", "28054", "Gaston", "704-810-0111", ""],
-            ["4/24/26", "Brookdale New Hope", "Assisted Living", "1360 South New Hope Rd", "Gastonia", "NC", "28054", "Gaston", "704-864-5881", ""],
-            ["4/24/26", "Brookdale Union", "Assisted Living", "1711 Union Road", "Gastonia", "NC", "28054", "Gaston", "704-864-5443", ""],
-            ["4/24/26", "Brookdale Gastonia", "Assisted Living", "1750 Robinwood Road", "Gastonia", "NC", "28054", "Gaston", "704-864-2450", ""],
-            ["4/24/26", "TerraBella Lake Norman", "Assisted Living", "140 Carriage Club Drive", "Mooresville", "NC", "28117", "Iredell", "704-834-1249", ""],
-            ["4/31/26", "Brookdale Peachtree", "Assisted Living", "2806 Peachtree Road", "Statesville", "NC", "28625", "Iredell", "704-872-1946", ""],
-            ["4/31/26", "Brookdale East Broad", "Assisted Living", "2401 East Broad Street", "Statesville", "NC", "28625", "Iredell", "704-872-1940", ""],
-            ["4/31/26", "Summit Place Mooresville", "Assisted Living", "128 Brawley School Road", "Mooresville", "NC", "28117", "Iredell", "704-799-2712", ""],
-            ["4/31/26", "The Addison of Lincolnton", "Assisted Living", "440 Salem Church Road", "Lincolnton", "NC", "28092", "Lincoln", "704-732-0023", ""],
-            ["4/31/26", "The Greens of Lincolnton", "Assisted Living", "515 S General Boulevard", "Lincolnton", "NC", "28092", "Lincoln", "704-735-8065", ""],
-            ["4/31/26", "Summit Place of Southpark", "Assisted Living", "2101 Runnymede Lane", "Charlotte", "NC", "28209", "Mecklenburg", "704-525-5508", ""],
-            ["4/31/26", "The Laurels in the Village", "Assisted Living", "13180 Dorman Road", "Pineville", "NC", "28134", "Mecklenburg", "704-540-8007", ""],
-            ["4/31/26", "Legacy Heights", "Assisted Living", "11230 Ballantyne Trace Ct", "Charlotte", "NC", "28277", "Mecklenburg", "704-544-7220", ""],
-            ["4/31/26", "TerraBella Little Avenue", "Assisted Living", "7745 Little Avenue", "Charlotte", "NC", "28226", "Mecklenburg", "704-448-5678", ""],
-            ["4/31/26", "The Terrace at Brightmore", "Assisted Living", "10225 Prosperity Park Dr", "Charlotte", "NC", "28269", "Mecklenburg", "704-335-5011", ""],
-            ["4/31/26", "Wickshire Steele Creek", "Assisted Living", "13200 Steele Creek Road", "Charlotte", "NC", "28273", "Mecklenburg", "704-741-4258", ""],
-            ["4/31/26", "Charter Senior Living", "Assisted Living", "3610 Randolph Road", "Charlotte", "NC", "28211", "Mecklenburg", "704-366-2550", ""],
-            ["4/31/26", "TerraBella Salisbury", "Assisted Living", "1915 Mooresville Road", "Salisbury", "NC", "28147", "Rowan", "704-456-9502", ""],
-            ["4/31/26", "Trinity Oaks", "Assisted Living", "820 Klumac Road", "Salisbury", "NC", "28144", "Rowan", "704-633-9212", ""],
-            ["4/31/26", "Bethany Woods Nursing", "Assisted Living", "33426 Old Salisbury Road", "Albemarle", "NC", "28001", "Stanly", "704-983-1195", ""],
-            ["5/22/26", "Brookdale Union Park", "Assisted Living", "1316 Union Avenue", "Monroe", "NC", "28112", "Union", "704-282-0530", ""],
-            ["5/22/26", "The Addison of Indian Trail", "Assisted Living", "5306 Secret Short Cut Road", "Monroe", "NC", "28112", "Union", "704-289-4555", ""],
-            ["5/22/26", "Autumn Care of Marshville", "Assisted Living", "P.O. Box 608, 311 West Phifer Street", "Marshville", "NC", "28103", "Union", "704-624-6643", ""],
-            ["5/22/26", "Brian Center Health & Retirement", "Assisted Living", "204 Old Highway 74 East", "Marshville", "NC", "28103", "Union", "704-263-3066", ""],
-            ["5/22/26", "Hillcrest Church Rest Home", "Assisted Living", "4123 Hillcrest Church Road", "Monroe", "NC", "28110", "Union", "704-292-1145", ""],
-            ["5/22/26", "Monroe Manor Assisted Living", "Assisted Living", "1101 Baucom Road", "Monroe", "NC", "28110", "Union", "704-776-9327", ""],
-            ["5/22/26", "Woodridge Assisted Living Facility", "Assisted Living", "2515 Fowler Secrest Road", "Monroe", "NC", "28110", "Union", "704-225-0011", ""],
-            ["5/22/26", "Helms Gordon Residence Care Home", "Assisted Living", "714 Funderburke Street", "Fort Lawn", "SC", "29714", "Chester", "803-872-4253", ""],
-            ["5/22/26", "Palmetto Village", "Assisted Living", "570-A Center Street", "Chester", "SC", "29706", "Chester", "803-581-5683", ""],
-            ["5/22/26", "Riley's Residential Care", "Assisted Living", "2327 Brian Christopher Road", "Great Falls", "SC", "29055", "Chester", "803-482-3290", ""],
-            ["5/22/26", "Heath Springs Residential Care Center", "Assisted Living", "612 Hart Street", "Lancaster", "SC", "29058", "Lancaster", "803-273-3227", ""],
-            ["5/22/26", "Crossroads at Catawba", "Assisted Living", "400 Rowells Road", "Catawba", "SC", "29704", "York", "803-329-3377", ""],
-            ["5/22/26", "Devine Manor", "Assisted Living", "2210 Oak Pond Road", "Rock Hill", "SC", "29732", "York", "803-329-5902", ""],
-            ["5/22/26", "Rock Hill Grove Senior Living", "Assisted Living", "1830 West Main Street", "Rock Hill", "SC", "29732", "York", "803-980-4100", ""],
-            ["5/22/26", "Park Pointe", "Assisted Living", "2993 Van Wyck Drive", "Rock Hill", "SC", "29732", "York", "803-980-8605", ""],
-            ["5/22/26", "Ann Street Senior Living", "Family Care Homes", "302 Ann Street", "Kannapolis", "NC", "28081", "Cabarrus", "704-223-6349", ""],
-            ["5/22/26", "The Carriage House of Carenor", "Family Care Homes", "4638 Carenor Place", "Kannapolis", "NC", "28081", "Cabarrus", "704-938-1927", ""],
-            ["5/22/26", "The Carriage House Family Care Apartments", "Family Care Homes", "4874 Carriage Place", "Kannapolis", "NC", "28081", "Cabarrus", "704-938-2927", ""],
-            ["5/22/26", "Kannapolis Family Care Home", "Family Care Homes", "2216 Kannapolis Highway", "Concord", "NC", "28027", "Cabarrus", "704-473-5263", ""],
-            ["5/22/26", "Suburban Guardianship", "Family Care Homes", "1061 Union Street South", "Concord", "NC", "28025", "Cabarrus", "704-322-9097", ""],
-            ["5/22/26", "Autumn Years Family Care Home", "Family Care Homes", "921 Surry Drive", "Shelby", "NC", "28151", "Cleveland", "704-487-8261", ""],
-            ["5/22/26", "B.J.'s Family Care Home #1", "Family Care Homes", "2127 McCraw Road", "Mooresville", "NC", "28114", "Cleveland", "704-434-7256", ""],
-            ["5/22/26", "B.J.'s Family Care Home #2", "Family Care Homes", "2129 McCraw Road", "Mooresville", "NC", "28114", "Cleveland", "704-434-7256", ""],
-            ["5/22/26", "Divine Care Home", "Family Care Homes", "429 Crocker Road", "Kings Mountain", "NC", "28086", "Cleveland", "704-739-6429", ""],
-            ["5/22/26", "Focus Family Care Home", "Family Care Homes", "1020 E Stagecoach Trail", "Lawndale", "NC", "28090", "Cleveland", "704-295-2508", ""],
-            ["5/22/26", "Gift of Life", "Family Care Homes", "1006 Fallston Road", "Shelby", "NC", "28150", "Cleveland", "704-482-0861", ""],
-            ["5/22/26", "Gordon's Family Care Home", "Family Care Homes", "3727 Rubie Spangler Road", "Lawndale", "NC", "28090", "Cleveland", "704-538-0116", ""],
-            ["5/22/26", "Greene Haven Family Care", "Family Care Homes", "1833 Stony Point Road", "Waco", "NC", "28169", "Cleveland", "704-435-8044", ""],
-            ["5/22/26", "Heavenly Touch Home", "Family Care Homes", "429 Crocker Road", "Kings Mountain", "NC", "28086", "Cleveland", "704-739-6429", ""],
-            ["5/22/26", "Helms Family Care Home", "Family Care Homes", "811 Sugar Hill Road", "Fallston", "NC", "28042", "Cleveland", "704-538-3900", ""],
-            ["5/22/26", "Howard's Hair Care", "Family Care Homes", "1332 Stagecoach Trail", "Lawndale", "NC", "28090", "Cleveland", "704-538-9677", ""],
-            ["5/22/26", "Leon's Family Care Home, Inc.", "Family Care Homes", "1020 East Stagecoach Trail", "Lawndale", "NC", "28041", "Cleveland", "704-538-3713", ""],
-            ["5/22/26", "McUnney Family Care Home", "Family Care Homes", "837 West Warren Street", "Shelby", "NC", "28150", "Cleveland", "704-477-0382", ""],
-            ["5/22/26", "Morning Star Family Care Home", "Family Care Homes", "737 Sugar Hill Road", "Lawndale", "NC", "28090", "Cleveland", "704-300-1782", ""],
-            ["5/22/26", "Nellie's Family Care Home", "Family Care Homes", "1608 Fallston Road", "Shelby", "NC", "28150", "Cleveland", "704-482-0340", ""],
-            ["5/22/26", "Paula's Family Care Home", "Family Care Homes", "605 Sugar Hill Road", "Lawndale", "NC", "28090", "Cleveland", "704-538-0526", ""],
-            ["5/22/26", "Serenity Family Care Home", "Family Care Homes", "113 Serenity Drive", "Shelby", "NC", "28150", "Cleveland", "704-600-6480", ""],
-            ["5/22/26", "Serenity Living Family Care #2", "Family Care Homes", "113 Leslie Drive", "Shelby", "NC", "28150", "Cleveland", "704-300-7077", ""],
-            ["5/22/26", "Serenity Living #3", "Family Care Homes", "2129 McCraw Road", "Mooresville", "NC", "28114", "Cleveland", "704-434-7256", ""],
-            ["5/22/26", "Serenity Living #4", "Family Care Homes", "2127 McCraw Road", "Mooresville", "NC", "28114", "Cleveland", "704-300-7077", ""],
-            ["5/22/26", "Shady Harbour Adult Living", "Family Care Homes", "908 Tom Hunter Road", "Shelby", "NC", "28213", "Cleveland", "704-578-6203", ""],
-            ["5/22/26", "The Odyssey on Berkshire", "Family Care Homes", "7744 Bedfordshire Drive", "Charlotte", "NC", "28226", "Mecklenburg", "704-699-5501", "admin@caremorehomeinc.com"],
-            ["5/22/26", "True Care Rest Home", "Family Care Homes", "4410 Argyle Drive West", "Charlotte", "NC", "28213", "Mecklenburg", "704-900-7744", ""],
-            ["5/22/26", "UP at 13931 Thompson", "Family Care Homes", "13931 Thompson Road", "Mint Hill", "NC", "28227", "Mecklenburg", "704-249-7718", ""],
-            ["5/22/26", "UP at City View", "Family Care Homes", "7245 City View Drive", "Charlotte", "NC", "28212", "Mecklenburg", "704-249-7718", ""],
-            ["5/22/26", "Best of Care Family Care Home", "Family Care Homes", "204 Northdale Avenue", "Kannapolis", "NC", "28081", "Rowan", "704-933-4339", ""],
-            ["5/22/26", "Bethamy Retreat", "Family Care Homes", "102 Ann Street", "Spencer", "NC", "28081", "Rowan", "347-546-4877", ""],
-            ["5/22/26", "Libby's Family Care", "Family Care Homes", "4035 Woodleaf Barber Road", "Cleveland", "NC", "27013", "Rowan", "704-278-4111", ""],
-            ["5/22/26", "Mary's Family Care Home", "Family Care Homes", "485 Long Ferry Road", "Salisbury", "NC", "28144", "Rowan", "704-640-0590", ""],
-            ["5/22/26", "Forever Young Retreat", "Family Care Homes", "44913 Byrd Road", "Albemarle", "NC", "28001", "Stanly", "704-422-6530", ""],
-            ["5/22/26", "Forever Young Retreat II", "Family Care Homes", "44967 Byrd Road", "Albemarle", "NC", "28001", "Stanly", "704-422-6529", ""],
-            ["5/22/26", "Arcadia Care Home", "Family Care Homes", "7415 Walnut Crest Drive", "Waxhaw", "NC", "28173", "Union", "704-488-7618", ""],
-            ["5/22/26", "Avendelle at Wingate", "Family Care Homes", "111 Maye Street", "Wingate", "NC", "28174", "Union", "704-219-3698", ""],
-            ["5/22/26", "Caresmatic Estates", "Family Care Homes", "520 Pembroke Drive", "Waxhaw", "NC", "28173", "Union", "704-737-8217", ""],
-            ["5/22/26", "Olive Branch Family Care Homes of Union County", "Family Care Homes", "502 North Elm Street", "Marshville", "NC", "28103", "Union", "704-305-7851", ""],
-            ["5/22/26", "Poplin Terrace", "Family Care Homes", "5601 Poplin Road", "Indian Trail", "NC", "28079", "Union", "704-882-4295", ""],
-            ["5/22/26", "Serenity Living", "Family Care Homes", "908 Tom Hunter Road", "Shelby", "NC", "28150", "Cleveland", "704-482-0861", ""],
-            ["5/22/26", "St Mark's Road Care Home", "Family Care Homes", "2350 St Mark's Church Road", "Crouse", "NC", "28033", "Gaston", "704-295-3020", ""],
-            ["5/22/26", "Sheldon Pond Care Home", "Family Care Homes", "1101 Olde Coach Lane", "Cherryville", "NC", "28221", "Gaston", "980-295-3020", ""],
-            ["5/22/26", "Denver FCH", "Family Care Homes", "1822 Webbs Chapel Church Road", "Denver", "NC", "28037", "Lincoln", "704-473-5263", ""],
-            ["5/22/26", "Oxford Shepherd Senior Living", "Family Care Homes", "14809 Bridgewater Lane", "Mint Hill", "NC", "28227", "Mecklenburg", "704-390-6466", ""],
-            ["5/22/26", "Henrietta Love Family Care Home", "Family Care Homes", "1951 Dietrich Lane", "Charlotte", "NC", "28262", "Mecklenburg", "704-472-8412", ""],
-            ["5/22/26", "Howard's Hair Care Home", "Family Care Homes", "13418 Hamilton Road", "Charlotte", "NC", "28278-8200", "Mecklenburg", "704-231-5284", ""],
-            ["5/22/26", "House of Peace Family Care Home, LLC", "Family Care Homes", "3505 Onslow Place", "Charlotte", "NC", "28269", "Mecklenburg", "704-494-8737", ""],
-            ["5/22/26", "Joyful Senior Living, LLC", "Family Care Homes", "16627 Ranger Trail", "Huntersville", "NC", "28078", "Mecklenburg", "980-689-2474", ""],
-            ["5/22/26", "McClain's Family Care Home #1", "Family Care Homes", "5953 The Plaza Road", "Charlotte", "NC", "28215", "Mecklenburg", "980-207-4747", ""],
-            ["5/22/26", "Peninsula Family Care Home", "Family Care Homes", "18340 John Connor Road", "Cornelius", "NC", "28215", "Mecklenburg", "704-447-3526", ""],
-            ["5/22/26", "The Post at Providence, LLC", "Family Care Homes", "4416 Estherwood Lane", "Charlotte", "NC", "28270", "Mecklenburg", "704-844-6195", ""],
-            ["5/22/26", "Revived Senior Living", "Family Care Homes", "7020 Wilson Grove Road", "Mint Hill", "NC", "28227", "Mecklenburg", "704-361-4187", ""],
-            ["5/22/26", "S & T Senior Care Lakeside", "Family Care Homes", "8908 Alpine Circle", "Charlotte", "NC", "28270", "Mecklenburg", "980-722-4369", ""],
-            ["5/22/26", "The Sanctuary at Stonehaven", "Family Care Homes", "6741 Biscayne Place", "Charlotte", "NC", "28211", "Mecklenburg", "704-305-7851", "www.SanctuarySenior.com"],
-            ["5/22/26", "Bismark Place", "Family Care Homes", "6001 Bismark Place", "Charlotte", "NC", "28211", "Mecklenburg", "704-305-7851", "www.SanctuarySenior.com"],
-            ["5/22/26", "Glenridge Road", "Family Care Homes", "6021 Glenridge Road", "Charlotte", "NC", "28211", "Mecklenburg", "704-305-7851", "www.SanctuarySenior.com"],
-            ["5/22/26", "The Oaks at Bethany", "Skilled Nursing Facilities", "135 Senior Lane", "Concord", "NC", "28025", "Cabarrus", "704-786-6131", ""],
-            ["5/22/26", "Five Oaks Nursing Center", "Skilled Nursing Facilities", "413 Winecoff School Road", "Concord", "NC", "28027", "Cabarrus", "704-788-2131", ""],
-            ["5/22/26", "The Living Center of Concord", "Skilled Nursing Facilities", "150 Warren C. Coleman Boulevard", "Concord", "NC", "28025", "Cabarrus", "704-793-4760", ""],
-            ["5/22/26", "Universal Health Care & Rehab", "Skilled Nursing Facilities", "430 Brookwood Avenue NE", "Concord", "NC", "28025", "Cabarrus", "704-784-3112", ""],
-            ["5/22/26", "Transition Health Services of Kannapolis", "Skilled Nursing Facilities", "1825 Concord Lake Road", "Kannapolis", "NC", "28083", "Cabarrus", "704-933-3781", ""],
-            ["5/22/26", "Cleveland Pines Nursing Center", "Skilled Nursing Facilities", "1400 North Lafayette Street", "Shelby", "NC", "28150", "Cleveland", "704-487-1111", ""],
-            ["5/22/26", "White Oak Manor - Shelby", "Skilled Nursing Facilities", "401 East College Avenue", "Shelby", "NC", "28152", "Cleveland", "704-482-7311", ""],
-            ["5/22/26", "White Oak Manor - Kings Mountain", "Skilled Nursing Facilities", "716 Sikes Street", "Kings Mountain", "NC", "28086", "Cleveland", "704-739-8132", ""],
-            ["5/22/26", "Peak Resources of Cherryville", "Skilled Nursing Facilities", "7615 Faith Church Road", "Cherryville", "NC", "28021", "Gaston", "704-435-6029", ""],
-            ["5/22/26", "Summit Place Mooreville", "Skilled Nursing Facilities", "128 Brawley School Road", "Mooresville", "NC", "28117", "Iredell", "704-799-2712", ""],
-            ["5/22/26", "The Citadel of Salisbury", "Skilled Nursing Facilities", "710 Julian Road", "Salisbury", "NC", "28147", "Rowan", "704-633-7390", ""],
-            ["5/22/26", "Trinity Oaks Health & Rehab", "Skilled Nursing Facilities", "820 Klumac Road", "Salisbury", "NC", "28144", "Rowan", "704-637-3784", ""],
-            ["5/22/26", "The Post at Providence, LLC", "Skilled Nursing Facilities", "4416 Estherwood Lane", "Charlotte", "NC", "28270", "Mecklenburg", "704-844-6195", ""],
-            ["5/22/26", "Asbury Health and Rehabilitation Center", "Skilled Nursing Facilities", "3800 Shamrock Drive", "Charlotte", "NC", "28215", "Mecklenburg", "704-532-5200", ""],
-            ["5/22/26", "The Pavilion Center at Brightmore", "Skilled Nursing Facilities", "10225 Prosperity Park Drive", "Charlotte", "NC", "28269", "Mecklenburg", "980-243-8100", ""],
-            ["5/22/26", "Royal Park Rehabilitation & Health Center of Matthews", "Skilled Nursing Facilities", "2700 Matthews-Mint Hill Road", "Matthews", "NC", "28105", "Mecklenburg", "704-849-6990", ""],
-            ["5/22/26", "Briar Creek Health Center at The Barclay", "Skilled Nursing Facilities", "6010 Fairview Road", "Charlotte", "NC", "28210", "Mecklenburg", "980-443-5765", ""],
-            ["5/22/26", "Autumn Care of Marshville", "Skilled Nursing Facilities", "311 West Phifer Street", "Marshville", "NC", "28103", "Union", "704-624-6643", ""],
-            ["5/22/26", "Monroe Rehabilitation", "Skilled Nursing Facilities", "1212 East Sunset Drive", "Monroe", "NC", "28112", "Union", "704-283-8548", ""],
-            ["5/22/26", "Accordius Health at Salisbury", "Skilled Nursing Facilities", "635 Statesville Boulevard", "Salisbury", "NC", "28144", "Rowan", "704-636-2211", ""],
-            ["5/22/26", "Big Elm Retirement and Nursing Centers", "Skilled Nursing Facilities", "1285 West A Street", "Kannapolis", "NC", "28081", "Rowan", "704-932-0000", ""],
-            ["5/22/26", "Lancaster Health and Rehabilitation", "Skilled Nursing Facilities", "2024 West Highway 9 Bypass", "Lancaster", "SC", "29720", "Lancaster", "803-285-9430", ""],
-            ["5/22/26", "White Oak Manor - Lancaster", "Skilled Nursing Facilities", "2407 West Meeting Street", "Lancaster", "SC", "29720", "Lancaster", "803-286-1142", ""],
-            ["5/22/26", "Wellmore of Tega Cay", "Skilled Nursing Facilities", "111 Wellmore Drive", "Tega Cay", "SC", "29708", "York", "803-471-5421", ""],
-            ["5/22/26", "Westminster Health and Rehab", "Skilled Nursing Facilities", "1330 India Hook Road", "Rock Hill", "SC", "29732", "York", "803-366-5166", ""],
-            ["5/22/26", "White Oak Manor - Rock Hill", "Skilled Nursing Facilities", "1915 Craig Road", "Rock Hill", "SC", "29732", "York", "803-366-8155", ""],
-            ["5/22/26", "Willow Brook Court at Park Pointe Village", "Skilled Nursing Facilities", "3025 Park Pointe Drive", "Rock Hill", "SC", "29732", "York", "803-329-6545", ""],
-            ["5/22/26", "The Laurels at Highland Creek", "Skilled Nursing Facilities", "6101 Clarke Creek Parkway", "Charlotte", "NC", "28269", "Mecklenburg", "704-948-4357", ""],
-            ["5/22/26", "Summit Place of Southpark", "Skilled Nursing Facilities", "2101 Runnymede Lane", "Charlotte", "NC", "28209", "Mecklenburg", "704-525-5508", ""],
-            ["5/22/26", "Legacy Heights", "Skilled Nursing Facilities", "11230 Ballantyne Trace Court", "Charlotte", "NC", "28277", "Mecklenburg", "704-544-7220", ""],
-            ["5/22/26", "TerraBella Little Avenue", "Skilled Nursing Facilities", "7745 Little Avenue", "Charlotte", "NC", "28226", "Mecklenburg", "704-448-5678", ""],
-            ["5/22/26", "The Terrace at Brightmore of South Charlotte", "Skilled Nursing Facilities", "10225 Prosperity Park Drive", "Charlotte", "NC", "28269", "Mecklenburg", "704-335-5011", ""],
-            ["5/22/26", "Wickshire Steele Creek", "Skilled Nursing Facilities", "13200 Steele Creek Road", "Charlotte", "NC", "28273", "Mecklenburg", "704-741-4258", ""],
-            ["5/22/26", "Charter Senior Living of Charlotte", "Skilled Nursing Facilities", "3610 Randolph Road", "Charlotte", "NC", "28211", "Mecklenburg", "704-366-2550", ""],
-            ["5/22/26", "MerryWood on Park", "Skilled Nursing Facilities", "3600 Park Road", "Charlotte", "NC", "28209", "Mecklenburg", "704-523-4949", ""],
-            ["5/22/26", "The Pines at Carmel", "Skilled Nursing Facilities", "5820 Carmel Road", "Charlotte", "NC", "28226", "Mecklenburg", "704-544-4979", ""],
-            ["5/22/26", "Ranson Ridge Assisted Living & Memory Care", "Skilled Nursing Facilities", "13910 Hunton Lane", "Huntersville", "NC", "28078", "Mecklenburg", "704-897-2872", ""],
-            ["5/22/26", "The Parc at Sharon Amity", "Skilled Nursing Facilities", "4025 Sharon Amity Road", "Charlotte", "NC", "28205", "Mecklenburg", "704-568-9661", ""],
-            ["5/22/26", "Sunrise on Providence", "Skilled Nursing Facilities", "5114 Providence Road", "Charlotte", "NC", "28226", "Mecklenburg", "704-365-5252", ""],
-            ["5/22/26", "The Charlotte Assisted Living", "Skilled Nursing Facilities", "9120 Willow Ridge Road", "Charlotte", "NC", "28210", "Mecklenburg", "704-815-9000", ""],
-            ["5/22/26", "University Place Nursing and Rehabilitation Center", "Skilled Nursing Facilities", "9200 Glenwater Drive", "Charlotte", "NC", "28262", "Mecklenburg", "704-549-8007", ""],
-            ["5/22/26", "Walnutwood Providence", "Skilled Nursing Facilities", "11945 Providence Road", "Charlotte", "NC", "28277", "Mecklenburg", "704-246-8670", ""],
-            ["5/22/26", "Walnutwood Cotswold", "Skilled Nursing Facilities", "5215 Randolph Road", "Charlotte", "NC", "28211", "Mecklenburg", "704-234-5198", ""],
-            ["5/22/26", "Willow Ridge Memory Care", "Skilled Nursing Facilities", "2140 Milton Road", "Charlotte", "NC", "28215", "Mecklenburg", "704-405-0730", ""],
-            ["5/22/26", "Willowbrook Court Skilled Care Center At Matthews", "Skilled Nursing Facilities", "733 Plantation Estates Drive", "Matthews", "NC", "28105", "Mecklenburg", "704-845-5900", ""],
-            ["5/22/26", "Brighton Gardens of Charlotte", "Skilled Nursing Facilities", "6000 Park Road", "Charlotte", "NC", "28210", "Mecklenburg", "704-643-1400", ""],
-            ["5/22/26", "Brookdale Carriage Club Providence II", "Skilled Nursing Facilities", "5816 Old Providence Road", "Charlotte", "NC", "28226", "Mecklenburg", "704-364-3434", ""],
-            ["5/22/26", "Brookdale South Charlotte", "Skilled Nursing Facilities", "5515 Rea Road", "Charlotte", "NC", "28226", "Mecklenburg", "704-541-6712", ""],
-            ["5/22/26", "Brookdale South Park", "Skilled Nursing Facilities", "5326 Park Road", "Charlotte", "NC", "28209", "Mecklenburg", "704-553-8700", ""],
-            ["5/22/26", "Cadence Living Huntersville", "Skilled Nursing Facilities", "250 Commerce Center Drive", "Huntersville", "NC", "28078", "Mecklenburg", "704-875-6100", ""],
-            ["5/22/26", "TerraBella Salisbury", "Skilled Nursing Facilities", "1915 Mooresville Road", "Salisbury", "NC", "28147", "Rowan", "704-456-9502", ""],
-            ["5/22/26", "Lutheran Homes at Trinity Oaks", "Skilled Nursing Facilities", "820 Klumac Road", "Salisbury", "NC", "28144", "Rowan", "704-637-3784", ""],
-            ["5/22/26", "Bethany Woods Nursing & Rehab Center", "Skilled Nursing Facilities", "33426 Old Salisbury Road", "Albemarle", "NC", "28001", "Stanly", "704-983-1195", ""],
-            ["5/22/26", "The Meadows of Rockwell", "Skilled Nursing Facilities", "612 China Grove Highway", "Rockwell", "NC", "28138", "Rowan", "704-279-5300", ""],
-            ["5/22/26", "Woodhaven Court", "Skilled Nursing Facilities", "1930 Woodhaven Drive", "Albemarle", "NC", "28002", "Stanly", "704-983-1195", ""],
-            ["5/22/26", "Brookdale Monroe", "Skilled Nursing Facilities", "919 Corporate Center Drive", "Monroe", "NC", "28110", "Union", "704-225-9556", ""],
-            ["5/22/26", "The Addition of Indian Trail", "Skilled Nursing Facilities", "5306 Secret Short Cut Road", "Monroe", "NC", "28110", "Union", "704-289-4555", ""],
-            ["5/22/26", "Lake Park", "Skilled Nursing Facilities", "3315 Faith Church Road", "Indian Trail", "NC", "28079", "Union", "704-882-3420", ""],
-            ["5/22/26", "Woodridge Assisted Living", "Skilled Nursing Facilities", "2515 Fowler Secrest Road", "Monroe", "NC", "28110", "Union", "704-225-0011", ""],
-            ["5/22/26", "Lancaster Grove Senior Living", "Skilled Nursing Facilities", "1004 Hardin Street", "Lancaster", "SC", "29720", "Lancaster", "803-285-8152", ""],
-            ["5/22/26", "The Blake at Edgewater", "Skilled Nursing Facilities", "1099 Edgewater Corporate Parkway", "Indian Land", "SC", "29707", "Lancaster", "803-675-5408", ""],
-            ["5/22/26", "The Meridian at Carolina Lakes", "Skilled Nursing Facilities", "8154 English Clover Lane", "Indian Land", "SC", "29707", "Lancaster", "803-500-1308", ""],
-            ["5/22/26", "The Blake at Baxter Village", "Skilled Nursing Facilities", "522 Sixth Baxter Crossing", "Fort Mill", "SC", "29708", "York", "803-674-8012", ""],
-            ["5/22/26", "Chandler Place Assisted Living & Memory Care", "Skilled Nursing Facilities", "1800 India Hook Road", "Rock Hill", "SC", "29732", "York", "803-325-1144", ""],
-            ["5/22/26", "Kempton of Rock Hill", "Skilled Nursing Facilities", "1611 Constitution Boulevard", "Rock Hill", "SC", "29732", "York", "803-902-4953", ""],
-            ["5/22/26", "HarborChase of River Walk", "Skilled Nursing Facilities", "749 Dunkins Ferry Road", "Rock Hill", "SC", "29730", "York", "803-836-4241", ""],
-            ["5/22/26", "Highpoint at Fort Mill", "Skilled Nursing Facilities", "5028 Holloway Drive", "Fort Mill", "SC", "29715", "York", "803-212-9495", ""],
-            ["5/22/26", "Lake Wylie Assisted Living", "Skilled Nursing Facilities", "4877 Charlotte Highway", "Lake Wylie", "SC", "29710", "York", "803-831-9900", ""],
-            ["5/22/26", "The Pearl at Fort Mill", "Skilled Nursing Facilities", "1061 Gold Hill Road", "Fort Mill", "SC", "29708", "York", "803-548-3825", ""],
-            ["5/22/26", "Spring Oak Senior Living at York", "Skilled Nursing Facilities", "1020 N. Congress Street", "York", "SC", "29745", "York", "803-684-0183", ""],
-            ["5/22/26", "Sunflower Springs of Lake Wylie", "Skilled Nursing Facilities", "267 Latitude Lane", "Lake Wylie", "SC", "29710", "York", "803-373-9762", ""],
-            ["5/22/26", "Westminster Towers", "Skilled Nursing Facilities", "1330 India Hook Road", "Rock Hill", "SC", "29732", "York", "803-345-6026", ""],
-            ["5/22/26", "Hospice & Palliative Care of Cabarrus County", "Hospice Providers", "5003 Hospice Lane", "Kannapolis", "NC", "28081", "Cabarrus", "704-935-9434", ""],
-            ["5/22/26", "Hospice & Palliative Care Charlotte Region", "Hospice Providers", "7845 Little Avenue", "Charlotte", "NC", "28226", "Cabarrus", "704-375-0100", ""],
-            ["5/22/26", "Hospice of Cleveland County", "Hospice Providers", "951 Wendover Heights Drive", "Shelby", "NC", "28150", "Cleveland", "704-487-4677", ""],
-            ["5/22/26", "Gaston Hospice", "Hospice Providers", "258 East Garrison Boulevard", "Gastonia", "NC", "28054", "Gaston", "704-861-8405", ""],
-            ["5/22/26", "Hospice & Palliative Care Palmetto Region", "Hospice Providers", "1057 Red Ventures Drive, Suite 150", "Fort Mill", "SC", "29707", "Lancaster", "704-375-0100", ""],
-            ["5/22/26", "Hospice & Palliative Care Charlotte Region", "Hospice Providers", "7845 Little Avenue", "Charlotte", "NC", "28226", "Mecklenburg", "704-375-0100", ""],
-            ["5/22/26", "Novant Health Hospice & Palliative Care", "Hospice Providers", "200 Hawthorne Lane", "Charlotte", "NC", "28204", "Mecklenburg", "704-384-6478", ""],
-            ["5/22/26", "VIA Health Partners", "Hospice Providers", "7845 Little Avenue", "Charlotte", "NC", "28226", "Mecklenburg", "704-375-0100", "www.viahp.org"],
-            ["5/22/26", "Hospice & Palliative Care of Iredell County", "Hospice Providers", "2347 Simonton Road", "Statesville", "NC", "28625", "Iredell", "704-873-4719", ""],
-            ["5/22/26", "Gordon Hospice House", "Hospice Providers", "2341 Simonton Road", "Statesville", "NC", "28625", "Iredell", "704-761-2400", ""],
-            ["5/22/26", "Hospice & Palliative Care of Lincoln County", "Hospice Providers", "900 Dontia Drive", "Lincolnton", "NC", "28092", "Lincoln", "704-732-6146", ""],
-            ["5/22/26", "Glenn A. Kiser Hospice House", "Hospice Providers", "1229 Statesville Boulevard", "Salisbury", "NC", "28144", "Rowan", "704-638-5100", ""],
-            ["5/22/26", "Hospice & Palliative Care of Rowan County", "Hospice Providers", "720 Grove Street", "Salisbury", "NC", "28144", "Rowan", "704-637-7645", ""],
-            ["5/22/26", "Hospice of Stanly & the Uwharrie", "Hospice Providers", "960 North First Street", "Albemarle", "NC", "28001", "Stanly", "704-983-4216", "www.hospiceofstanly.org"],
-            ["5/22/26", "Hospice of Union County", "Hospice Providers", "700 West Roosevelt Boulevard", "Monroe", "NC", "28110", "Union", "704-292-2100", ""],
-            ["5/22/26", "Compassus Hospice - Lancaster", "Hospice Providers", "118-C South Main Street", "Lancaster", "SC", "29720", "Lancaster", "803-289-1300", ""],
-            ["5/22/26", "Lancaster Hospice LLC", "Hospice Providers", "814 West Meeting Street, Suite E", "Lancaster", "SC", "29720", "Lancaster", "803-285-4300", ""],
-            ["5/22/26", "PruittHealth Hospice - Rock Hill", "Hospice Providers", "1017 Charlotte Avenue", "Rock Hill", "SC", "29732", "York", "803-329-3351", ""],
-            ["5/22/26", "Riverview Hospice and Palliative Care", "Hospice Providers", "2454 India Hook Road, Suite A", "Rock Hill", "SC", "29732", "York", "803-324-1100", ""],
-            ["5/22/26", "Hospice & Palliative Care Palmetto Region - York", "Hospice Providers", "1057 Red Ventures Drive, Suite 150", "Fort Mill", "SC", "29707", "York", "704-375-0100", ""],
-            ["5/22/26", "Providence Care Hospice", "Hospice Providers", "500 Lakeshore Parkway", "Rock Hill", "SC", "29730", "York", "803-324-4441", ""],
-            ["5/22/26", "Cabarrus County Senior Center - Concord", "Senior Centers", "331 Corban Avenue SE", "Concord", "NC", "28025", "Cabarrus", "704-920-3484", ""],
-            ["5/22/26", "Cabarrus County Senior Center - Mt. Pleasant", "Senior Centers", "8615 Park Drive", "Mt. Pleasant", "NC", "28124", "Cabarrus", "704-920-3484", ""],
-            ["5/22/26", "Cleveland County Senior Center", "Senior Centers", "100 TR Harris Drive", "Shelby", "NC", "28150", "Cleveland", "704-484-0405", ""],
-            ["5/22/26", "H. Lawrence Patrick Senior Center", "Senior Centers", "222 Kings Mountain Boulevard", "Kings Mountain", "NC", "28086", "Cleveland", "704-734-0448", ""],
-            ["5/22/26", "Gastonia Adult Senior Center", "Senior Centers", "519 West Franklin Boulevard", "Gastonia", "NC", "28052", "Gaston", "704-865-3291", ""],
-            ["5/22/26", "Southside Senior Center", "Senior Centers", "706 Southway Drive", "Gastonia", "NC", "28052", "Gaston", "704-862-6350", ""],
-            ["5/22/26", "Cherryville Senior Center", "Senior Centers", "106 South Jacob Street", "Cherryville", "NC", "28021", "Gaston", "704-435-1711", ""],
-            ["5/22/26", "Bessemer City Senior Center", "Senior Centers", "220 South 14th Street", "Bessemer City", "NC", "28016", "Gaston", "704-629-5111", ""],
-            ["5/22/26", "Dallas Senior Center", "Senior Centers", "210 North Holland Street", "Dallas", "NC", "28034", "Gaston", "704-922-2130", ""],
-            ["5/22/26", "Mount Holly Senior Center", "Senior Centers", "1110 Travis Avenue", "Mount Holly", "NC", "28120", "Gaston", "704-822-6310", ""],
-            ["5/22/26", "Southrowan Senior Center", "Senior Centers", "111 North Main Street", "Landis", "NC", "28088", "Rowan", "704-851-1234", ""],
-            ["5/22/26", "Rufty-Holmes Senior Center", "Senior Centers", "1120 S. Martin Luther King Jr. Avenue", "Salisbury", "NC", "28144", "Rowan", "704-216-7714", "www.ruftyholmesseniorcenter.org"],
-            ["5/22/26", "Albemarle Senior Center", "Senior Centers", "245 East Main Street", "Albemarle", "NC", "28001", "Stanly", "704-984-9413", ""],
+</body>
+</html>
